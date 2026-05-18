@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Counterfeit Detector",
+  "version": "0.1.0",
+  "description": "Deteksi produk bajakan di marketplace berdasarkan filter konfigurasi (Phase 1: Shopee).",
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "*://shopee.co.id/*"
+  ],
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://shopee.co.id/*"],
+      "js": ["src/content/main-world-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://shopee.co.id/*"],
+      "js": ["src/adapters/shopee.js", "src/content/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "action": {
+    "default_title": "Counterfeit Detector — buka panel"
+  },
+
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  }
+}

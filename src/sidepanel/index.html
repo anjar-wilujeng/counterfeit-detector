@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Counterfeit Detector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Counterfeit Detector</h1>
+    <p class="subtitle">Shopee — Phase 1</p>
+  </header>
+
+  <section id="status" class="status-bar"></section>
+
+  <section id="filters" class="filters" hidden>
+    <details open>
+      <summary>Filter umum (semua keyword)</summary>
+      <label class="field check">
+        <input type="checkbox" id="f-mall" />
+        <span>Sembunyikan toko <strong>Mall / Star+</strong> (Official Store)</span>
+      </label>
+
+      <label class="field">
+        <span class="label">Exclude kota</span>
+        <textarea id="f-cities" rows="2" placeholder="1 per baris&#10;Contoh:&#10;Kab. Bantul"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="label">Exclude Shop ID</span>
+        <textarea id="f-shopids" rows="2" placeholder="1 per baris (angka)&#10;Contoh: 144555336"></textarea>
+        <small class="hint">Shop ID dari URL produk: <code>shopee.co.id/nama-i.<strong>144555336</strong>.180078...</code></small>
+      </label>
+    </details>
+
+    <details open>
+      <summary>Filter untuk keyword "<span id="cur-keyword">—</span>"</summary>
+      <label class="field">
+        <span class="label">Harga maksimum (Rp)</span>
+        <input type="number" id="f-maxprice" placeholder="Kosongkan = tidak filter harga" />
+      </label>
+    </details>
+  </section>
+
+  <section id="controls" class="controls" hidden>
+    <button id="btn-scan" class="primary">Scan halaman ini</button>
+    <button id="btn-inspect" class="secondary" title="Dump struktur card pertama untuk debug">🔍</button>
+    <span id="meta" class="meta"></span>
+  </section>
+
+  <main id="app">
+    <div class="empty-state">
+      <p>Memuat&hellip;</p>
+    </div>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
